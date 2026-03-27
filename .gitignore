@@ -1,0 +1,21 @@
+# Node.js and Python
+node_modules/
+.venv/
+venv/
+__pycache__/
+artifacts/
+cache/
+
+.env
+.env.local
+dist/
+build/
+.cache/
+.next/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
