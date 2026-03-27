@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import Webcam from "react-webcam";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardFooter } from "./ui/card";
@@ -36,6 +36,11 @@ export function FaceRecognition({ onSuccess, onCancel }: FaceRecognitionProps) {
   const webcamRef = useRef<Webcam>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const videoConstraints = {
     width: 400,
@@ -103,14 +108,22 @@ export function FaceRecognition({ onSuccess, onCancel }: FaceRecognitionProps) {
         </h2>
 
         {/* Webcam Preview */}
-        <div className="relative w-64 h-64 mx-auto rounded-full overflow-hidden border-4 border-[#f0a08c]">
-          <Webcam
-            audio={false}
-            ref={webcamRef}
-            screenshotFormat="image/jpeg"
-            videoConstraints={videoConstraints}
-            className="w-full h-full object-cover"
-          />
+        <div className="relative w-64 h-64 mx-auto rounded-full overflow-hidden border-4 border-[#f0a08c] flex items-center justify-center bg-gray-100">
+          {isMounted ? (
+            <Webcam
+              audio={false}
+              ref={webcamRef}
+              screenshotFormat="image/jpeg"
+              videoConstraints={videoConstraints}
+              className="w-full h-full object-cover"
+              onUserMediaError={(err: string | Error) => {
+                console.error("Webcam error:", err);
+                setError("Camera access denied or unavailable. Please check permissions.");
+              }}
+            />
+          ) : (
+            <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+          )}
         </div>
 
         {/* Error Display */}

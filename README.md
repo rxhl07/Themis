@@ -11,7 +11,7 @@ This project is built using a Next.js frontend, a FastAPI backend, and Hardhat f
 
 ## Running the Application
 
-To start the application locally, follow these three steps in separate terminal windows:
+To start the application locally, follow these four steps:
 
 ### 1. Start the Hardhat Local Node
 The backend relies on a local local blockchain network via Hardhat.
@@ -22,10 +22,18 @@ npm install
 npx hardhat node
 ```
 
-### 2. Start the FastAPI Backend
-The backend utilizes Python and requires a virtual environment to manage dependencies.
+### 2. Deploy Smart Contracts
+Once the node is running, open a **new terminal** to deploy your contracts to the local network:
 ```bash
 # Terminal 2
+cd backend
+npx hardhat run scripts/deploy.ts --network localhost
+```
+
+### 3. Start the FastAPI Backend
+The backend utilizes Python and requires a virtual environment to manage dependencies.
+```bash
+# Terminal 3
 cd backend
 
 # Create a virtual environment (only needed the first time)
@@ -45,10 +53,10 @@ uvicorn app:app --reload
 ```
 The FastAPI backend logic (Swagger UI) is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-### 3. Start the Next.js Frontend
+### 4. Start the Next.js Frontend
 The frontend interface is a React application built with Next.js.
 ```bash
-# Terminal 3
+# Terminal 4
 cd frontend
 npm install
 npm run dev
